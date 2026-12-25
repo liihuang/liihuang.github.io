@@ -7,11 +7,13 @@
 
   var grid = document.getElementById("gallery-grid");
   var viewer = document.getElementById("gallery-viewer");
+  var photoWrap = viewer.querySelector(".gallery-photo-wrap");
   var photoImg = document.getElementById("viewer-photo");
   var prevBtn = document.getElementById("viewer-prev");
   var nextBtn = document.getElementById("viewer-next");
   var counterEl = document.getElementById("viewer-counter");
   var closeBtn = document.getElementById("viewer-close");
+  var metaEl = document.getElementById("viewer-meta");
   var dateEl = document.getElementById("meta-date");
   var locationEl = document.getElementById("meta-location");
   var cameraEl = document.getElementById("meta-camera");
@@ -27,6 +29,13 @@
     if (index < 0 || index >= photos.length) return;
     var img = new Image();
     img.src = photos[index].display;
+  }
+
+  function setMeta(el, value) {
+    var text = (value || "").trim();
+    el.textContent = text;
+    el.hidden = !text;
+    return Boolean(text);
   }
 
   function renderNote(noteText) {
@@ -72,10 +81,11 @@
       nextBtn.setAttribute("aria-disabled", String(atLast));
     }
 
-    dateEl.textContent = photo.date || "—";
-    locationEl.textContent = photo.location || "—";
-    cameraEl.textContent = photo.camera || "—";
-    lensEl.textContent = photo.lens || "—";
+    var hasDate = setMeta(dateEl, photo.date);
+    var hasLoc = setMeta(locationEl, photo.location);
+    var hasCam = setMeta(cameraEl, photo.camera);
+    var hasLens = setMeta(lensEl, photo.lens);
+    if (metaEl) metaEl.hidden = !(hasDate || hasLoc || hasCam || hasLens);
     renderNote(photo.note);
 
     filmItems.forEach(function (btn, i) {
@@ -130,9 +140,20 @@
       if (activeIndex > 0) openPhoto(activeIndex - 1);
     });
   }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", function () {
-      if (activeIndex < photos.length - 1) openPhoto(activeIndex + 1);
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (activeIndex < photos.length - 1) openPhoto(activeIndex + 1);
+      });
+    }
+
+  if (photoWrap && counterEl) {
+    photoWrap.addEventListener("mousemove", function (e) {
+      var rect = photoWrap.getBoundingClientRect();
+      var inBottomZone = rect.height > 0 && (e.clientY - rect.top) >= rect.height * 0.8;
+      counterEl.classList.toggle("is-visible", inBottomZone);
+    });
+    photoWrap.addEventListener("mouseleave", function () {
+      counterEl.classList.remove("is-visible");
     });
   }
 

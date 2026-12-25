@@ -7,7 +7,7 @@
   <meta name="author" content="Li Huang">
   <meta name="description" content="Personal homepage of Li Huang — Computer Graphics, Simulation, and Photography.">
   <link rel="icon" type="image/png" href="/img/favicon.png">
-  <link rel="stylesheet" href="/css/style.css?v=b08ff3ce">
+  <link rel="stylesheet" href="/css/style.css?v=bdbfac1b">
 </head>
 <body class="no-sidebar page-gallery">
   <header id="page_header">
@@ -69,30 +69,18 @@
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </span>
         </button>
+        <span class="gallery-counter" id="viewer-counter"></span>
       </div>
       <aside class="gallery-sidebar">
         <div class="gallery-toolbar">
-          <span class="gallery-counter" id="viewer-counter"></span>
           <button class="gallery-close" id="viewer-close" type="button" aria-label="Close" title="Close">&times;</button>
         </div>
-        <dl class="gallery-meta" id="viewer-meta">
-          <div class="meta-row">
-            <dt>Date</dt>
-            <dd id="meta-date"></dd>
-          </div>
-          <div class="meta-row">
-            <dt>Location</dt>
-            <dd id="meta-location"></dd>
-          </div>
-          <div class="meta-row">
-            <dt>Camera</dt>
-            <dd id="meta-camera"></dd>
-          </div>
-          <div class="meta-row">
-            <dt>Lens</dt>
-            <dd id="meta-lens"></dd>
-          </div>
-        </dl>
+        <div class="gallery-meta" id="viewer-meta">
+          <div class="meta-item meta-date" id="meta-date" hidden></div>
+          <div class="meta-item meta-location" id="meta-location" hidden></div>
+          <div class="meta-item meta-camera" id="meta-camera" hidden></div>
+          <div class="meta-item meta-lens" id="meta-lens" hidden></div>
+        </div>
         <div class="gallery-note" id="viewer-note" hidden></div>
       </aside>
     </div>
@@ -133,6 +121,6 @@
   </footer>
 
   <script src="/js/main.js?v=891b2b43"></script>
-<script src="/js/gallery.js?v=8d8860d3"></script>
+<script src="/js/gallery.js?v=1a61bcc5"></script>
 </body>
 </html>

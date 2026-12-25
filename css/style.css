@@ -677,6 +677,10 @@ body.gallery-pinned .gallery-root {
   .gallery-nav.is-disabled .gallery-nav-btn {
     opacity: 0.3;
   }
+
+  .gallery-counter {
+    opacity: 0.75;
+  }
 }
 
 .gallery-photo {
@@ -704,14 +708,31 @@ body.gallery-pinned .gallery-root {
 .gallery-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-bottom: 1.4rem;
   flex-shrink: 0;
 }
 
 .gallery-counter {
-  font-size: 1.4rem;
-  color: var(--color-muted);
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  padding: 0.2rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: var(--color-strong);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.18s ease;
+}
+
+.gallery-counter.is-visible {
+  opacity: 1;
 }
 
 .gallery-close {
@@ -737,29 +758,32 @@ body.gallery-pinned .gallery-root {
 }
 
 .gallery-meta {
-  margin: 0;
-  display: grid;
-  gap: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
   flex-shrink: 0;
-  font-size: 1.5rem;
 }
 
-.meta-row {
-  display: grid;
-  grid-template-columns: 7.2rem 1fr;
-  gap: 0.8rem;
-  align-items: baseline;
-}
-
-.meta-row dt {
-  color: var(--color-muted);
-  font-size: 1.35rem;
-}
-
-.meta-row dd {
-  margin: 0;
-  color: var(--color-strong);
+.meta-item {
+  line-height: 1.45;
   word-break: break-word;
+}
+
+.meta-date {
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--color-strong);
+}
+
+.meta-location {
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+
+.meta-camera,
+.meta-lens {
+  font-size: 1.4rem;
+  color: var(--color-muted);
 }
 
 .gallery-note {
@@ -773,6 +797,12 @@ body.gallery-pinned .gallery-root {
   font-size: 1.6rem;
   line-height: 1.65;
   color: var(--color-text);
+}
+
+.gallery-meta[hidden] + .gallery-note {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .gallery-note p {
@@ -977,14 +1007,16 @@ body.gallery-pinned .gallery-root {
   }
 
   .gallery-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem 1.2rem;
-    font-size: 1.35rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
   }
 
-  .meta-row {
-    grid-template-columns: 5.8rem 1fr;
-    gap: 0.4rem;
+  .meta-date,
+  .meta-location,
+  .meta-camera,
+  .meta-lens {
+    font-size: 1.35rem;
   }
 
   .gallery-note {
